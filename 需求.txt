@@ -1,0 +1,161 @@
+需求:
+1.根据 demo.jpg  , 一比一 复刻 出一个 网站;
+2.各模块支持动态更新(需要用到cms) ;
+3.支持多种语言(英文\简中 \ 德语 \ 波兰语)  ;
+4.网站后期部署方案为 github + netlify+supabase.com ; 
+
+
+
+✅ 主提示词（推荐直接使用）
+你是一名资深前端架构师 + UI/UX 设计师 + 全栈工程师。
+
+请根据我提供的 demo 页面（参考图片 demo.jpg），完成一个“像素级还原（1:1复刻）”的网站项目，并满足以下全部要求：
+
+# 一、视觉与结构要求（最高优先级）
+1. 严格按照 demo.jpg 进行 UI 复刻：
+   - 页面结构、布局、分区完全一致
+   - 色彩、间距、圆角、阴影尽量一致
+   - 字体风格接近（可使用 Google Fonts 替代）
+   - 图片使用占位图（后续可替换）
+
+2. 页面包含以下模块（按顺序）：
+   - Hero Banner（带标题+按钮）
+   - Global Synergy Architecture（图文说明+卡片）
+   - Product Matrix（卡片网格）
+   - 专利证书展示（横向图片）
+   - Popular Products Center（多卡片产品展示）
+   - Who We Serve（行业分类）
+   - Company Advantage（优势说明）
+   - Process & Operation / Quality Assurance（双栏）
+   - Case Studies（案例展示）
+   - News（新闻模块）
+   - Footer（多列信息）
+
+3. 必须实现响应式设计：
+   - Desktop（主设计）
+   - Tablet
+   - Mobile（卡片自动堆叠）
+
+---
+
+# 二、技术架构要求（必须严格遵守）
+使用以下技术栈：
+
+- 前端框架：Next.js（App Router）
+- 样式：Tailwind CSS
+- UI组件：shadcn/ui
+- 图标：lucide-react
+- 动画：framer-motion
+- 状态管理：React hooks
+- 代码结构：组件化（可复用）
+
+---
+
+# 三、CMS（动态内容管理）
+必须接入 Supabase 作为 CMS，实现所有模块“可后台动态编辑”：
+
+## 数据表设计（必须包含）
+1. banners
+2. products
+3. product_categories
+4. certificates
+5. industries
+6. advantages
+7. cases
+8. news
+9. site_settings（多语言）
+
+## 要求：
+- 所有前端数据从 Supabase 拉取
+- 不允许写死内容
+- 支持图片 URL / 富文本
+- 提供示例数据结构
+
+---
+
+# 四、多语言（i18n）
+必须支持以下语言：
+
+- English（默认）
+- 简体中文（zh-CN）
+- Deutsch（de）
+- Polski（pl）
+
+## 实现方式：
+- 使用 next-intl 或 i18next
+- URL结构：
+  /en
+  /zh
+  /de
+  /pl
+
+## 要求：
+- 所有文本支持翻译
+- CMS内容支持多语言字段（如 title_en, title_zh 等）
+- 提供语言切换组件（右上角）
+
+---
+
+# 五、部署方案（必须适配）
+项目必须可以直接部署到：
+
+- GitHub（代码仓库）
+- Netlify（前端托管）
+- Supabase（数据库+CMS）
+
+## 要求：
+- 提供 .env 示例：
+  NEXT_PUBLIC_SUPABASE_URL=
+  NEXT_PUBLIC_SUPABASE_ANON_KEY=
+
+- 适配 Netlify：
+  - 输出为静态或 SSR（推荐 hybrid）
+  - 配置 netlify.toml
+
+---
+
+# 六、代码输出要求
+请输出：
+
+1. 完整项目结构（tree）
+2. 核心页面代码（首页）
+3. 关键组件（至少）：
+   - HeroSection
+   - ProductGrid
+   - CaseStudies
+   - NewsSection
+4. Supabase 数据 schema
+5. 多语言配置文件示例
+6. 部署说明（README.md）
+
+---
+
+# 七、设计增强（在不偏离 demo 前提下）
+允许优化：
+- hover 动效
+- 卡片微动画
+- 图片渐入效果
+- 按钮交互反馈
+
+但不得改变布局结构。
+
+---
+
+# 最终目标
+生成一个：
+✔ 高度还原 demo 的企业官网  
+✔ 可商用  
+✔ 可扩展 CMS  
+✔ 支持多语言  
+✔ 可直接部署上线  
+
+
+
+
+请以“生产级项目”为标准输出代码：
+- 代码结构清晰
+- 组件可复用
+- 避免冗余
+- 使用 TypeScript
+- 所有接口有类型定义
+- loading / error 状态处理完整
