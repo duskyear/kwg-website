@@ -29,8 +29,8 @@ vi.mock("@/data/cms", () => ({
   }),
 }));
 
-vi.mock("@/components/site/site-header", () => ({
-  SiteHeader: () => <header data-testid="site-header" />,
+vi.mock("@/components/site/detail-page-header", () => ({
+  DetailPageHeader: () => <header data-testid="detail-page-header" />,
 }));
 
 vi.mock("@/components/site/site-footer", () => ({
@@ -70,6 +70,6 @@ describe("HomePage", () => {
 
     render(ui);
 
-    expect(screen.getByTestId("site-header").closest(".overflow-hidden")).toBeNull();
+    expect(screen.getByTestId("detail-page-header").closest(".overflow-hidden")).toBeNull();
   });
 });

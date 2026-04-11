@@ -361,3 +361,71 @@ create table if not exists site_settings (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+create table if not exists chat_sessions (
+  id uuid primary key default gen_random_uuid(),
+  locale text not null,
+  entry_page_url text,
+  entry_page_type text,
+  current_page_url text,
+  current_page_type text,
+  current_product_slug text,
+  dify_conversation_id text,
+  last_dify_message_id text,
+  lead_submitted boolean not null default false,
+  status text not null default 'active',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists chat_sessions_status_idx on chat_sessions(status);
+
+create table if not exists chat_messages (
+  id uuid primary key default gen_random_uuid(),
+  session_id uuid not null references chat_sessions(id) on delete cascade,
+  role text not null,
+  content text not null,
+  detected_intent text,
+  risk_level text,
+  page_url text,
+  page_type text,
+  product_slug text,
+  dify_message_id text,
+  raw_provider_payload jsonb,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists chat_messages_session_id_idx on chat_messages(session_id);
+create index if not exists chat_messages_dify_message_id_idx on chat_messages(dify_message_id);
+
+create table if not exists chat_leads (
+  id uuid primary key default gen_random_uuid(),
+  session_id uuid references chat_sessions(id) on delete set null,
+  locale text not null,
+  name text,
+  email text not null,
+  company text,
+  phone text,
+  country text,
+  inquiry_type text,
+  requirement text not null,
+  page_url text,
+  source text not null,
+  status text not null default 'new',
+  created_at timestamptz not null default now()
+);
+
+create index if not exists chat_leads_session_id_idx on chat_leads(session_id);
+create index if not exists chat_leads_email_idx on chat_leads(email);
+
+create table if not exists chat_feedback (
+  id uuid primary key default gen_random_uuid(),
+  session_id uuid not null references chat_sessions(id) on delete cascade,
+  dify_message_id text not null,
+  rating text not null,
+  comment text,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists chat_feedback_session_id_idx on chat_feedback(session_id);
+create index if not exists chat_feedback_dify_message_id_idx on chat_feedback(dify_message_id);

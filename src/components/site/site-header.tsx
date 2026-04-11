@@ -28,12 +28,12 @@ export function SiteHeader({ labels }: { labels: SiteHeaderLabels }) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 mx-auto w-full max-w-6xl px-3 pt-3 md:px-4 md:pt-4">
-      <div className="relative flex items-center justify-between gap-3 rounded-[1.5rem] border border-[#e6e4de]/90 bg-white/88 px-4 py-3 shadow-[0_8px_22px_rgba(24,32,28,0.06)] backdrop-blur-md md:px-6 md:py-3.5">
+    <header className="sticky top-0 z-40 w-full px-4 pt-4">
+      <div className="relative mx-auto flex w-full max-w-7xl items-center justify-between gap-3 rounded-[1.5rem] border border-[#e6e4de]/90 bg-white/90 px-4 py-4 shadow-[0_10px_24px_rgba(24,32,28,0.08)] backdrop-blur-md md:px-6 md:py-5">
         <Link href="/" className="inline-flex items-center">
-          <KwgLogo className="inline-flex h-[38px] w-[76px] items-center" />
+          <KwgLogo className="inline-flex h-[44px] w-[86px] items-center" />
         </Link>
-        <nav className="hidden items-center gap-6 text-[0.92rem] font-semibold text-[#1f2420] lg:flex">
+        <nav className="hidden items-center gap-8 text-[0.95rem] font-semibold text-[#1f2420] lg:flex">
           {items.map((item) => (
             <Link
               key={item.href}

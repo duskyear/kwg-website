@@ -1,57 +1,46 @@
 import { render, screen } from "@testing-library/react";
-import type { ReactNode } from "react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { FloatingContactAssistant } from "@/components/site/floating-contact-assistant";
 
-vi.mock("@/i18n/navigation", () => ({
-  Link: ({
-    children,
-    href,
-    ...props
-  }: {
-    children?: ReactNode;
-    href?: string;
-    [key: string]: unknown;
-  }) => <a href={href} {...props}>{children}</a>,
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/en",
 }));
 
 describe("FloatingContactAssistant", () => {
-  it("renders a launcher that toggles a panel with five actions", async () => {
+  it("opens a chat panel with quick actions and an input", async () => {
     const user = userEvent.setup();
 
     const { container } = render(<FloatingContactAssistant />);
 
     expect(container.firstElementChild).toHaveClass("bottom-5");
-
     expect(
-      screen.getByRole("button", { name: "Open contact assistant" }),
+      screen.getByRole("button", { name: "Open AI assistant" }),
     ).toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
-    await user.click(
-      screen.getByRole("button", { name: "Open contact assistant" }),
-    );
+    await user.click(screen.getByRole("button", { name: "Open AI assistant" }));
 
     expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Request a quote" })).toHaveFocus();
+    expect(screen.getByText("Need help with KWG?")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "What products do you offer?" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Do you support OEM customization?" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "How can I request a quote?" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Message" })).toBeInTheDocument();
 
-    expect(screen.getByRole("link", { name: "Request a quote" })).toHaveAttribute(
-      "href",
-      "/pages/request-quote",
-    );
-
-    expect(screen.getByRole("button", { name: "Facebook" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "X" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "LinkedIn" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Instagram" })).toBeInTheDocument();
-
-    await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("button", { name: "Close AI assistant" }));
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Open contact assistant" }),
+      screen.getByRole("button", { name: "Open AI assistant" }),
     ).toHaveFocus();
   });
 });
+

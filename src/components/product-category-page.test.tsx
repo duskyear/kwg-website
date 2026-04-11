@@ -78,7 +78,6 @@ describe("ProductCategoryPage", () => {
           slug: "drainage-and-sewage-wilo-grinder-pumps",
           sort_order: 0,
           is_published: true,
-          is_archived: false,
           cover_image_url: "https://example.com/product.jpg",
           title: "Drainage and sewage Wilo grinder pumps",
           summary: "Product summary",

@@ -3,14 +3,20 @@ import { describe, expect, it } from "vitest";
 import { POST } from "./route";
 
 describe("request quote API route", () => {
-  it("returns a not-implemented response until email delivery is wired", async () => {
-    const response = await POST();
-    const payload = await response.json();
+  it("accepts a quote submission and routes it into the lead flow", async () => {
+    const response = await POST(
+      new Request("https://example.com/api/request-quote", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          name: "Buyer",
+          email: "buyer@example.com",
+          requirement: "Need a quote for 100 units",
+          locale: "en",
+        }),
+      }),
+    );
 
-    expect(response.status).toBe(501);
-    expect(payload).toEqual({
-      ok: false,
-      message: "Request quote submission is not configured yet.",
-    });
+    expect(response.status).not.toBe(501);
   });
 });

@@ -30,6 +30,19 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.log
+
+# generated / local tooling
+.omx/
+.playwright-cli/
+output/
+supabase/.temp/
+*.tsbuildinfo
+
+# local drafts / notes
+entities.json
+mempalace.yaml
+需求.txt
 
 # env files (can opt-in for committing if needed)
 .env*

@@ -17,6 +17,14 @@ describe("normalizeHtmlContent", () => {
     ).toBe("<h2>About KWG</h2><p>Intro</p>");
   });
 
+  it("removes obvious script injection vectors from rich text content", () => {
+    expect(
+      normalizeHtmlContent(
+        '<p onclick="alert(1)">Intro</p><script>alert(2)</script><img src="/a.jpg" onerror="alert(3)">',
+      ),
+    ).toBe('<p>Intro</p><img src="/a.jpg">');
+  });
+
   it("returns an empty string for missing content", () => {
     expect(normalizeHtmlContent(null)).toBe("");
     expect(normalizeHtmlContent(undefined)).toBe("");

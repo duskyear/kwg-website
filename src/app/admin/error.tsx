@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 export default function AdminError({
   error,
   reset,
@@ -28,12 +30,12 @@ export default function AdminError({
           >
             Retry
           </button>
-          <a
+          <Link
             href="/admin/products"
             className="rounded-full border border-[#d7e2dc] px-5 py-3 text-sm font-semibold text-[#17362f]"
           >
             Back to products
-          </a>
+          </Link>
         </div>
       </div>
     </main>

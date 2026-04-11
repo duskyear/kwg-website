@@ -52,6 +52,7 @@ describe("CaseStudies", () => {
               cover_image_url: "https://example.com/1.jpg",
               title: "Green Energy Integration",
               summary: "Summary one",
+              content: "",
             },
             {
               id: "case-2",
@@ -61,6 +62,7 @@ describe("CaseStudies", () => {
               cover_image_url: "https://example.com/2.jpg",
               title: "Wind & Power Energy",
               summary: "Summary two",
+              content: "",
             },
             {
               id: "case-3",
@@ -70,6 +72,7 @@ describe("CaseStudies", () => {
               cover_image_url: "https://example.com/3.jpg",
               title: "Water Treatment",
               summary: "Summary three",
+              content: "",
             },
             {
               id: "case-4",
@@ -79,6 +82,7 @@ describe("CaseStudies", () => {
               cover_image_url: "https://example.com/4.jpg",
               title: "Environmental Municipal Sanitation Machinery",
               summary: "Summary four",
+              content: "",
             },
           ]}
         />

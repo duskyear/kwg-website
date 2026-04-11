@@ -2,7 +2,7 @@ import { AlertTriangle } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { SiteHeader } from "@/components/site/site-header";
+import { DetailPageHeader } from "@/components/site/detail-page-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ProductGrid } from "@/components/sections/product-grid";
@@ -63,7 +63,12 @@ export default async function HomePage({
 
   return (
     <main className="pb-10 md:pb-14">
-      <SiteHeader labels={messages.nav} />
+      <DetailPageHeader
+        homeHref="/"
+        requestQuoteHref="/pages/request-quote"
+        contactHref="/#footer"
+        labels={messages.nav}
+      />
       <div className="relative overflow-hidden bg-[#f3f7f4]">
         <HeroSection
           banner={data.banner}

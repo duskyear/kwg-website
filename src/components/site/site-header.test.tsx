@@ -31,6 +31,9 @@ describe("SiteHeader", () => {
     );
 
     expect(container.firstElementChild).toHaveClass("sticky");
+    expect(container.firstElementChild?.firstElementChild).toHaveClass(
+      "max-w-7xl",
+    );
     expect(screen.getByRole("link", { name: "Home" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "About Us" })).toBeInTheDocument();
     expect(
